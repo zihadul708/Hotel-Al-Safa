@@ -443,7 +443,7 @@ export default function BookingVoucherPage() {
           <div className="bg-gradient-to-r from-[#070c17] via-[#10192b] to-[#070c17] p-6 sm:p-8 border-b border-gray-800 print:bg-none print:border-b-2 print:border-black print:text-black">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div className="flex items-center gap-4">
-                <div className="relative h-14 w-20 flex-shrink-0">
+                <div className="relative h-14 w-[92px] flex-shrink-0">
                   <Image
                     src="/logo.png"
                     alt="Hotel Al Safa"

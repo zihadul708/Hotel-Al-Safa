@@ -19,7 +19,12 @@ export const metadata: Metadata = {
   description:
     "Experience refined comfort and luxury at Hotel Al Safa, Dhaka. Located just 5 minutes from Hazrat Shahjalal International Airport & Ashkona Hajj Camp. Instant direct online booking with bKash, Nagad, and Cards.",
   icons: {
-    icon: "/logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png", sizes: "256x256" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
     title: "Hotel Al Safa | Luxury Transit Hotel & Suites Dhaka",

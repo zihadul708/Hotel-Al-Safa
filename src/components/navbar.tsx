@@ -81,7 +81,7 @@ export function Navbar({ onOpenBooking }: { onOpenBooking?: () => void }) {
       <div className="max-w-7xl mx-auto px-3 sm:px-4 flex items-center justify-between">
         {/* Brand Logo & Name */}
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group">
-          <div className="relative h-10 w-12 sm:h-12 sm:w-16 md:h-14 md:w-20 flex-shrink-0 transition-transform group-hover:scale-105 duration-300">
+          <div className="relative h-10 w-16 sm:h-12 sm:w-20 md:h-14 md:w-[92px] flex-shrink-0 transition-transform group-hover:scale-105 duration-300">
             <Image
               src="/logo.png"
               alt="Hotel Al Safa Logo"

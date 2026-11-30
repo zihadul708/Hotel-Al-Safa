@@ -1252,7 +1252,7 @@ export default function AdminDashboardPage() {
     return (
       <div className="min-h-screen bg-[#070c17] flex items-center justify-center p-4 text-white">
         <div className="max-w-md w-full bg-[#0e1627] border border-gold-500/40 rounded-3xl p-8 shadow-2xl space-y-6 text-center">
-          <div className="relative h-14 w-20 mx-auto">
+          <div className="relative h-14 w-[92px] mx-auto">
             <Image
               src="/logo.png"
               alt="Hotel Al Safa"
@@ -1355,7 +1355,7 @@ export default function AdminDashboardPage() {
       <header className="bg-[#0b1220] border-b border-gray-800 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-3">
-            <div className="relative h-10 w-14">
+            <div className="relative h-10 w-[66px] flex-shrink-0">
               <Image
                 src="/logo.png"
                 alt="Hotel Al Safa"

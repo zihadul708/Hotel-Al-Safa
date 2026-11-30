@@ -283,7 +283,7 @@ export function BookingModal({
         {/* Header Bar */}
         <div className="bg-gradient-to-r from-[#070c17] via-[#111a2d] to-[#070c17] px-6 py-4 border-b border-gold-500/30 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="relative h-10 w-14">
+            <div className="relative h-11 w-[72px] flex-shrink-0">
               <Image
                 src="/logo.png"
                 alt="Hotel Al Safa"
