@@ -8,12 +8,16 @@ import {
   resetHeroSlidesToDefault,
 } from "@/lib/hero-slides-store";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const includeInactive = searchParams.get("all") === "true";
     const slides = await getHeroSlides(includeInactive);
-    return NextResponse.json(slides);
+    return NextResponse.json(slides, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("GET /api/hero-slides error:", error);
     return NextResponse.json({ error: "Failed to load hero slides" }, { status: 500 });

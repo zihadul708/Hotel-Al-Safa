@@ -7,7 +7,7 @@ export type { HeroSlide };
 export { INITIAL_HERO_SLIDES };
 
 const DATA_FILE = path.join(process.cwd(), "data", "hero-slides.json");
-let inMemorySlides: HeroSlide[] = [...INITIAL_HERO_SLIDES];
+let inMemorySlides: HeroSlide[] = [];
 
 function ensureDataDirectory() {
   const dir = path.dirname(DATA_FILE);
@@ -22,7 +22,7 @@ function loadFromFile(): HeroSlide[] | null {
     if (fs.existsSync(DATA_FILE)) {
       const content = fs.readFileSync(DATA_FILE, "utf-8");
       const parsed = JSON.parse(content);
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         return parsed;
       }
     }
@@ -55,7 +55,7 @@ export async function getHeroSlides(includeInactive = false): Promise<HeroSlide[
       }
 
       const { data, error } = await query;
-      if (!error && data && data.length > 0) {
+      if (!error && Array.isArray(data)) {
         return data.map((d) => ({
           id: d.id,
           image: d.image,
