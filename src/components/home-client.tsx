@@ -160,6 +160,80 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
 
   const displayedRooms = showAllRooms ? filteredRooms : filteredRooms.slice(0, 6);
 
+  const quickBookingBar = (
+    <div className="bg-[#0b1220]/90 lg:bg-[#0b1220]/80 backdrop-blur-xl border border-gold-500/30 rounded-2xl p-3.5 sm:p-4 shadow-2xl text-left">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-end">
+        {/* Check-In */}
+        <div className="min-w-0">
+          <label className="block text-[10px] sm:text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-gold-400 flex-shrink-0" />
+            <span className="truncate">Check-In Date</span>
+          </label>
+          <input
+            type="date"
+            value={quickCheckIn}
+            onChange={(e) => setQuickCheckIn(e.target.value)}
+            className="w-full min-w-0 bg-[#131d33] border border-gray-700 rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-500"
+          />
+        </div>
+
+        {/* Check-Out */}
+        <div className="min-w-0">
+          <label className="block text-[10px] sm:text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-gold-400 flex-shrink-0" />
+            <span className="truncate">Check-Out Date</span>
+          </label>
+          <input
+            type="date"
+            value={quickCheckOut}
+            onChange={(e) => setQuickCheckOut(e.target.value)}
+            className="w-full min-w-0 bg-[#131d33] border border-gray-700 rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-500"
+          />
+        </div>
+
+        {/* Guests */}
+        <div className="col-span-2 lg:col-span-1 min-w-0">
+          <label className="block text-[10px] sm:text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-gold-400 flex-shrink-0" />
+            <span>Guests & Room</span>
+          </label>
+          <select
+            value={selectedRoomSlug || "any"}
+            className="w-full bg-[#131d33] border border-gray-700 rounded-xl px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-500"
+            onChange={(e) => {
+              const val = e.target.value;
+              setSelectedRoomSlug(val === "any" ? undefined : val);
+            }}
+          >
+            <option value="any">Select Room Category</option>
+            <option value="deluxe-single-ac">Deluxe (Single) AC - ৳2,000</option>
+            <option value="deluxe-couple-ac">Deluxe (Couple) AC - ৳2,500</option>
+            <option value="deluxe-twin-ac">Deluxe (Twin) AC - ৳3,000</option>
+            <option value="deluxe-double-ac">Deluxe (Double) AC - ৳3,500</option>
+            <option value="deluxe-family-ac">Deluxe (Family) AC - ৳4,000</option>
+            <option value="economy-single-non-ac">Economy (Single) Non-AC - ৳1,500</option>
+            <option value="economy-couple-non-ac">Economy (Couple) Non-AC - ৳2,000</option>
+            <option value="economy-twin-non-ac">Economy (Twin) Non-AC - ৳2,500</option>
+            <option value="economy-double-non-ac">Economy (Double) Non-AC - ৳2,500</option>
+            <option value="economy-family-non-ac">Economy (Family) Non-AC - ৳3,000</option>
+          </select>
+        </div>
+
+        {/* Submit Button */}
+        <div className="col-span-2 lg:col-span-1">
+          <button
+            onClick={() => handleOpenBooking(selectedRoomSlug)}
+            className="group w-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 bg-[length:200%_auto] hover:bg-right text-black font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-gold-500/25 hover:shadow-xl hover:shadow-gold-500/40 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 ease-out text-sm flex items-center justify-center gap-2"
+          >
+            <Sparkles className="w-4 h-4 text-black group-hover:rotate-12 transition-transform duration-300" />
+            <span>Check Rates & Book</span>
+            <ArrowRight className="w-4 h-4 text-black/80 group-hover:translate-x-1 transition-transform duration-300" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-[#fdfbf7] text-gray-900 flex flex-col font-sans selection:bg-gold-400 selection:text-black">
       {/* Top Contact Marquee */}
@@ -172,206 +246,142 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
         {/* ========================================================= */}
         {/* HERO SECTION WITH MOVING BACKGROUND IMAGES SLIDER        */}
         {/* ========================================================= */}
-        <section className="relative min-h-[660px] lg:min-h-[740px] flex items-center justify-center bg-[#070d18] text-white overflow-hidden py-10 sm:py-14 lg:py-16 px-3 sm:px-4">
-          {/* Moving Background Image Slides with Ken Burns Smooth Transition */}
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            {slides.map((slide, index) => {
-              const isActive = index === safeCurrentSlide;
-              return (
-                <div
-                  key={slide.id || index}
-                  className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
-                    isActive
-                      ? "opacity-95 lg:opacity-100 scale-105 z-10"
-                      : "opacity-0 scale-100 z-0 pointer-events-none"
-                  }`}
-                >
-                  <Image
-                    src={optimizeImageUrl(slide.image, 1920)}
-                    alt={slide.title}
-                    fill
-                    sizes="100vw"
-                    className="object-cover"
-                    priority={index === 0}
-                    loading={index === 0 ? "eager" : "lazy"}
-                  />
-                </div>
-              );
-            })}
-            {/* Elegant atmospheric overlays - keeping carousel images crystal clear while optimizing text readability */}
-            <div className="absolute inset-0 z-10 bg-black/25 pointer-events-none" />
-            <div className="absolute top-0 inset-x-0 h-36 z-10 bg-gradient-to-b from-black/85 via-black/40 to-transparent pointer-events-none" />
-            <div className="absolute bottom-0 inset-x-0 h-56 z-10 bg-gradient-to-t from-[#070d18] via-[#070d18]/75 to-transparent pointer-events-none" />
-          </div>
-
-          {/* Left / Right Carousel Arrow Controls */}
-          {slides.length > 1 && (
-            <div className="absolute inset-y-0 left-2 sm:left-4 right-2 sm:right-4 z-30 flex items-center justify-between pointer-events-none">
-              <button
-                onClick={handlePrevSlide}
-                aria-label="Previous Slide"
-                className="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/50 hover:bg-gold-500 text-white hover:text-black backdrop-blur-md border border-white/25 hover:border-gold-400 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 shadow-2xl group"
-              >
-                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:-translate-x-0.5" />
-              </button>
-              <button
-                onClick={handleNextSlide}
-                aria-label="Next Slide"
-                className="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/50 hover:bg-gold-500 text-white hover:text-black backdrop-blur-md border border-white/25 hover:border-gold-400 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 shadow-2xl group"
-              >
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:translate-x-0.5" />
-              </button>
-            </div>
-          )}
-
-          {/* Top-Right Floating Slide Badge */}
-          {slides.length > 0 && (
-            <div className="absolute top-4 right-4 z-20 hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-gold-400/30 text-gold-300 text-xs shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse" />
-              <span className="font-mono text-gold-200">
-                {String(safeCurrentSlide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-              </span>
-              <span className="text-gray-500">|</span>
-              <span className="text-gray-200 font-medium truncate max-w-[220px]">
-                {slides[safeCurrentSlide]?.tag || "Featured Suite"}
-              </span>
-            </div>
-          )}
-
-          <div className="relative z-20 max-w-5xl mx-auto text-center space-y-3 sm:space-y-4">
-            {/* Minimal & Elegant Hero Text: streamlined to give maximum visibility to moving banner images */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-2.5 max-w-3xl mx-auto"
-            >
-              {/* Hotel Brand Pill & Live Slide Tag */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/55 border border-gold-400/40 text-gold-300 text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase backdrop-blur-md shadow-lg shadow-black/40">
-                <Sparkles className="w-3.5 h-3.5 text-gold-400 animate-pulse" />
-                <span>{slides[safeCurrentSlide]?.tag || "Luxury Airport Transit • Dhaka"}</span>
-              </div>
-
-              {/* Main Headline with Luxury Gold & Platinum Ivory Typography */}
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
-                <span className="text-stone-100">
-                  Your Peaceful Haven Just{" "}
-                </span>
-                <span className="bg-gradient-to-r from-amber-200 via-gold-400 to-yellow-200 bg-clip-text text-transparent underline decoration-gold-400/50 decoration-wavy underline-offset-8 drop-shadow-[0_2px_14px_rgba(212,175,55,0.4)]">
-                  5 Minutes
-                </span>
-                <span className="text-stone-100">
-                  {" "}From Dhaka Airport
-                </span>
-              </h1>
-
-              {/* Short, Punchy 1-line Tagline */}
-              <p className="text-xs sm:text-sm text-amber-100/90 font-medium tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                Soundproof AC Comfort • 24/7 Front Desk • Hajj Camp 3 Mins Walk
-              </p>
-            </motion.div>
-
-            {/* ========================================== */}
-            {/* QUICK BOOKING BAR                          */}
-            {/* ========================================== */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="pt-1 max-w-4xl mx-auto"
-            >
-              <div className="bg-[#0b1220]/80 backdrop-blur-xl border border-gold-500/30 rounded-2xl p-3.5 sm:p-4 shadow-2xl text-left">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-end">
-                  {/* Check-In */}
-                  <div>
-                    <label className="block text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-gold-400" />
-                      <span>Check-In Date</span>
-                    </label>
-                    <input
-                      type="date"
-                      value={quickCheckIn}
-                      onChange={(e) => setQuickCheckIn(e.target.value)}
-                      className="w-full bg-[#131d33] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500"
-                    />
-                  </div>
-
-                  {/* Check-Out */}
-                  <div>
-                    <label className="block text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-gold-400" />
-                      <span>Check-Out Date</span>
-                    </label>
-                    <input
-                      type="date"
-                      value={quickCheckOut}
-                      onChange={(e) => setQuickCheckOut(e.target.value)}
-                      className="w-full bg-[#131d33] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500"
-                    />
-                  </div>
-
-                  {/* Guests */}
-                  <div>
-                    <label className="block text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-gold-400" />
-                      <span>Guests & Room</span>
-                    </label>
-                    <select
-                      className="w-full bg-[#131d33] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500"
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        if (val !== "any") setSelectedRoomSlug(val);
-                      }}
-                    >
-                      <option value="any">Select Room Category</option>
-                      <option value="deluxe-single-ac">Deluxe (Single) AC - ৳2,000</option>
-                      <option value="deluxe-couple-ac">Deluxe (Couple) AC - ৳2,500</option>
-                      <option value="deluxe-twin-ac">Deluxe (Twin) AC - ৳3,000</option>
-                      <option value="deluxe-double-ac">Deluxe (Double) AC - ৳3,500</option>
-                      <option value="deluxe-family-ac">Deluxe (Family) AC - ৳4,000</option>
-                      <option value="economy-single-non-ac">Economy (Single) Non-AC - ৳1,500</option>
-                      <option value="economy-couple-non-ac">Economy (Couple) Non-AC - ৳2,000</option>
-                      <option value="economy-twin-non-ac">Economy (Twin) Non-AC - ৳2,500</option>
-                      <option value="economy-double-non-ac">Economy (Double) Non-AC - ৳2,500</option>
-                      <option value="economy-family-non-ac">Economy (Family) Non-AC - ৳3,000</option>
-                    </select>
-                  </div>
-
-                  {/* Submit Button */}
-                  <div>
-                    <button
-                      onClick={() => handleOpenBooking(selectedRoomSlug)}
-                      className="group w-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 bg-[length:200%_auto] hover:bg-right text-black font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-gold-500/25 hover:shadow-xl hover:shadow-gold-500/40 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 ease-out text-sm flex items-center justify-center gap-2"
-                    >
-                      <Sparkles className="w-4 h-4 text-black group-hover:rotate-12 transition-transform duration-300" />
-                      <span>Check Rates & Book</span>
-                      <ArrowRight className="w-4 h-4 text-black/80 group-hover:translate-x-1 transition-transform duration-300" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Slide Navigation Dots & Counter */}
-            {slides.length > 0 && (
-              <div className="pt-3 flex items-center justify-center gap-2">
-                {slides.map((slide, idx) => (
-                  <button
-                    key={slide.id || idx}
-                    onClick={() => setCurrentSlide(idx)}
-                    aria-label={`Go to hero slide ${idx + 1}`}
-                    className={`transition-all duration-300 rounded-full h-2.5 ${
-                      idx === safeCurrentSlide
-                        ? "w-9 bg-gold-400 shadow-md shadow-gold-400/50"
-                        : "w-2.5 bg-white/40 hover:bg-white/70"
+        <section className="relative bg-[#070d18] text-white overflow-hidden">
+          <div className="relative min-h-[430px] sm:min-h-[520px] lg:min-h-[740px] flex flex-col justify-end lg:justify-center pt-32 pb-6 sm:pt-44 sm:pb-8 lg:py-16 px-3 sm:px-4 overflow-hidden">
+            {/* Moving Background Image Slides with Ken Burns Smooth Transition */}
+            <div className="absolute inset-0 z-0 overflow-hidden">
+              {slides.map((slide, index) => {
+                const isActive = index === safeCurrentSlide;
+                return (
+                  <div
+                    key={slide.id || index}
+                    className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
+                      isActive
+                        ? "opacity-100 scale-105 z-10"
+                        : "opacity-0 scale-100 z-0 pointer-events-none"
                     }`}
-                  />
-                ))}
-                <span className="text-[11px] text-gold-300/80 ml-2 font-mono">
+                  >
+                    <Image
+                      src={optimizeImageUrl(slide.image, 1920)}
+                      alt={slide.title}
+                      fill
+                      sizes="100vw"
+                      className="object-cover object-center"
+                      priority={index === 0}
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+                  </div>
+                );
+              })}
+              {/* Elegant atmospheric overlays - lighter on mobile so banner images shine through clearly */}
+              <div className="absolute inset-0 z-10 bg-black/10 lg:bg-black/25 pointer-events-none" />
+              <div className="absolute top-0 inset-x-0 h-20 lg:h-36 z-10 bg-gradient-to-b from-black/55 via-black/15 to-transparent lg:from-black/85 lg:via-black/40 pointer-events-none" />
+              <div className="absolute bottom-0 inset-x-0 h-48 sm:h-52 lg:h-56 z-10 bg-gradient-to-t from-[#070d18] via-[#070d18]/75 to-transparent pointer-events-none" />
+            </div>
+
+            {/* Left / Right Carousel Arrow Controls */}
+            {slides.length > 1 && (
+              <div className="absolute top-[34%] sm:top-[40%] lg:inset-y-0 left-2.5 sm:left-4 right-2.5 sm:right-4 z-30 flex items-center justify-between pointer-events-none">
+                <button
+                  onClick={handlePrevSlide}
+                  aria-label="Previous Slide"
+                  className="pointer-events-auto w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-black/45 hover:bg-gold-500 text-white hover:text-black backdrop-blur-md border border-white/25 hover:border-gold-400 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 shadow-2xl group"
+                >
+                  <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 transition-transform group-hover:-translate-x-0.5" />
+                </button>
+                <button
+                  onClick={handleNextSlide}
+                  aria-label="Next Slide"
+                  className="pointer-events-auto w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-black/45 hover:bg-gold-500 text-white hover:text-black backdrop-blur-md border border-white/25 hover:border-gold-400 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 shadow-2xl group"
+                >
+                  <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 transition-transform group-hover:translate-x-0.5" />
+                </button>
+              </div>
+            )}
+
+            {/* Top-Right Floating Slide Badge */}
+            {slides.length > 0 && (
+              <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-gold-400/30 text-gold-300 text-[10px] sm:text-xs shadow-lg max-w-[calc(100%-1.5rem)]">
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-gold-400 animate-pulse flex-shrink-0" />
+                <span className="font-mono text-gold-200 flex-shrink-0">
                   {String(safeCurrentSlide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+                </span>
+                <span className="hidden md:inline text-gray-500">|</span>
+                <span className="hidden md:inline text-gray-200 font-medium truncate max-w-[220px]">
+                  {slides[safeCurrentSlide]?.tag || "Featured Suite"}
                 </span>
               </div>
             )}
+
+            <div className="relative z-20 w-full max-w-5xl mx-auto text-center space-y-2.5 sm:space-y-4">
+              {/* Minimal & Elegant Hero Text: bottom-anchored on mobile to showcase banner photos cleanly */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-2 sm:space-y-2.5 max-w-3xl mx-auto"
+              >
+                {/* Hotel Brand Pill & Live Slide Tag */}
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-black/55 border border-gold-400/40 text-gold-300 text-[10px] sm:text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase backdrop-blur-md shadow-lg shadow-black/40 max-w-full">
+                  <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gold-400 animate-pulse flex-shrink-0" />
+                  <span className="truncate">{slides[safeCurrentSlide]?.tag || "Luxury Airport Transit • Dhaka"}</span>
+                </div>
+
+                {/* Main Headline with Luxury Gold & Platinum Ivory Typography */}
+                <h1 className="text-[22px] sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight leading-snug sm:leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
+                  <span className="text-stone-100">
+                    Your Peaceful Haven Just{" "}
+                  </span>
+                  <span className="bg-gradient-to-r from-amber-200 via-gold-400 to-yellow-200 bg-clip-text text-transparent underline decoration-gold-400/50 decoration-wavy underline-offset-4 sm:underline-offset-8 drop-shadow-[0_2px_14px_rgba(212,175,55,0.4)]">
+                    5 Minutes
+                  </span>
+                  <span className="text-stone-100">
+                    {" "}From Dhaka Airport
+                  </span>
+                </h1>
+
+                {/* Short, Punchy 1-line Tagline */}
+                <p className="text-[11px] sm:text-sm text-amber-100/90 font-medium tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                  Soundproof AC Comfort • 24/7 Front Desk • Hajj Camp 3 Mins Walk
+                </p>
+              </motion.div>
+
+              {/* Desktop Quick Booking Bar (inside hero on lg+) */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="hidden lg:block pt-1 max-w-4xl mx-auto"
+              >
+                {quickBookingBar}
+              </motion.div>
+
+              {/* Slide Navigation Dots & Counter */}
+              {slides.length > 0 && (
+                <div className="pt-1.5 sm:pt-3 flex items-center justify-center gap-2">
+                  {slides.map((slide, idx) => (
+                    <button
+                      key={slide.id || idx}
+                      onClick={() => setCurrentSlide(idx)}
+                      aria-label={`Go to hero slide ${idx + 1}`}
+                      className={`transition-all duration-300 rounded-full h-2 sm:h-2.5 ${
+                        idx === safeCurrentSlide
+                          ? "w-7 sm:w-9 bg-gold-400 shadow-md shadow-gold-400/50"
+                          : "w-2 sm:w-2.5 bg-white/40 hover:bg-white/70"
+                      }`}
+                    />
+                  ))}
+                  <span className="text-[11px] text-gold-300/80 ml-1.5 sm:ml-2 font-mono">
+                    {String(safeCurrentSlide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile & Tablet Quick Booking Bar (below banner so hero images remain unobstructed) */}
+          <div className="lg:hidden relative z-20 px-3 pb-6 pt-1 max-w-2xl mx-auto">
+            {quickBookingBar}
           </div>
         </section>
 
