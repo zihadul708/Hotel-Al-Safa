@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { DateInputDMY } from "@/components/date-input-dmy";
 import {
   X,
   Calendar,
@@ -197,8 +198,20 @@ export function BookingModal({
   };
 
   const handleConfirmBooking = async () => {
-    setIsSubmitting(true);
     setErrorMsg("");
+
+    if (paymentMethod !== "PAY_AT_HOTEL") {
+      if (!senderAccount.trim()) {
+        setErrorMsg("Please enter your sender account/phone number for payment verification (পেমেন্ট ভেরিফিকেশনের জন্য আপনার প্রেরক নম্বর/অ্যাকাউন্ট দিন)।");
+        return;
+      }
+      if (!transactionId.trim()) {
+        setErrorMsg("Transaction ID is required for online payment (অনলাইনে টাকা পরিশোধ করলে Transaction ID অবশ্যই দিতে হবে)।");
+        return;
+      }
+    }
+
+    setIsSubmitting(true);
 
     try {
       const paymentNoteParts: string[] = [];
@@ -351,13 +364,13 @@ export function BookingModal({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-gray-700 font-bold mb-1.5">
-                      Check-in Date
+                      Check-in Date (দিন / মাস / বছর)
                     </label>
                     <div className="relative">
-                      <input
-                        type="date"
+                      <DateInputDMY
                         value={checkIn}
-                        onChange={(e) => setCheckIn(e.target.value)}
+                        onChange={setCheckIn}
+                        placeholder="DD/MM/YYYY"
                         className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-gray-900 font-medium focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20"
                       />
                     </div>
@@ -365,13 +378,13 @@ export function BookingModal({
 
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-gray-700 font-bold mb-1.5">
-                      Check-out Date
+                      Check-out Date (দিন / মাস / বছর)
                     </label>
                     <div className="relative">
-                      <input
-                        type="date"
+                      <DateInputDMY
                         value={checkOut}
-                        onChange={(e) => setCheckOut(e.target.value)}
+                        onChange={setCheckOut}
+                        placeholder="DD/MM/YYYY"
                         className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-gray-900 font-medium focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20"
                       />
                     </div>
@@ -1213,7 +1226,7 @@ export function BookingModal({
                     <span>Pay at Hotel Al Safa Reception</span>
                   </div>
                   <p className="text-xs text-gray-700 leading-relaxed">
-                    No advance payment is required right now. You can settle the full amount (<strong className="text-gray-900">৳{grandTotal.toLocaleString()} BDT</strong>) in Cash or by Card during check-in at our front desk located at <strong className="text-gray-900">399 Mili Super Tower-2, Ashkona, Dhaka-1230</strong>.
+                    No advance payment is required right now. You can settle the full amount (<strong className="text-gray-900">৳{grandTotal.toLocaleString()} BDT</strong>) in Cash or by Card during check-in at our front desk located at <strong className="text-gray-900">Mili Super Tower, 99 Ashkona Bazar, Airport Road, Dhaka</strong>.
                   </p>
                   <div className="bg-white p-3 rounded-xl border border-amber-200 text-[11px] text-gray-700 space-y-1">
                     <p>• Accepted currencies: BDT (Bangladeshi Taka), USD, SAR, AED, EUR, GBP, MYR.</p>
@@ -1381,7 +1394,7 @@ export function BookingModal({
                 </div>
 
                 <div className="border-t border-gray-200 pt-3 text-[11px] text-gray-600 space-y-1">
-                  <p>📍 Location: 399 Mili Super Tower-2, Ashkona, Dhaka-1230</p>
+                  <p>📍 Location: Mili Super Tower, 99 Ashkona Bazar, Airport Road, Dhaka</p>
                   <p>📞 24/7 Front Desk: +880 1916-944212</p>
                   <p>✉️ Email: {HOTEL_CONFIG.email}</p>
                 </div>
@@ -1414,6 +1427,18 @@ export function BookingModal({
                 >
                   <Printer className="w-4 h-4 text-amber-700" />
                   <span>Print Voucher</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setConfirmedBooking(null);
+                    setTransactionId("");
+                    setSenderAccount("");
+                    setErrorMsg("");
+                    setStep(1);
+                  }}
+                  className="bg-[#0b1220] hover:bg-[#16233d] text-white text-xs font-bold px-5 py-2.5 rounded-xl border border-gold-500/40 transition cursor-pointer"
+                >
+                  Book Another Room
                 </button>
                 <button
                   onClick={onClose}

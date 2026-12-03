@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { DateInputDMY } from "@/components/date-input-dmy";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -168,10 +169,10 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
             <Calendar className="w-3.5 h-3.5 text-gold-400 flex-shrink-0" />
             <span className="truncate">Check-In Date</span>
           </label>
-          <input
-            type="date"
+          <DateInputDMY
             value={quickCheckIn}
-            onChange={(e) => setQuickCheckIn(e.target.value)}
+            onChange={setQuickCheckIn}
+            placeholder="DD/MM/YYYY"
             className="w-full min-w-0 bg-[#131d33] border border-gray-700 rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-500"
           />
         </div>
@@ -182,10 +183,10 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
             <Calendar className="w-3.5 h-3.5 text-gold-400 flex-shrink-0" />
             <span className="truncate">Check-Out Date</span>
           </label>
-          <input
-            type="date"
+          <DateInputDMY
             value={quickCheckOut}
-            onChange={(e) => setQuickCheckOut(e.target.value)}
+            onChange={setQuickCheckOut}
+            placeholder="DD/MM/YYYY"
             className="w-full min-w-0 bg-[#131d33] border border-gray-700 rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-500"
           />
         </div>
@@ -837,7 +838,7 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                   Connected to Dhaka's Major Gateways
                 </h2>
                 <p className="text-gray-600 text-sm">
-                  Situated in Ashkona (399 Mili Super Tower-2), right next to the airport terminal and Hajj camp.
+                  Situated in Ashkona (Mili Super Tower, 99 Ashkona Bazar), right next to the airport terminal and Hajj camp.
                 </p>
               </div>
             </FadeIn>
@@ -927,12 +928,12 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                       <h3 className="font-serif font-bold text-xl text-gray-900 flex items-center gap-2">
                         <span>Hotel Al Safa International</span>
                         <span className="text-xs font-sans font-normal text-gold-700 bg-gold-50 px-2 py-0.5 rounded border border-gold-200">
-                          399 Mili Super Tower-2
+                          Mili Super Tower, 99 Ashkona Bazar
                         </span>
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-600 mt-1 flex items-start gap-1.5">
                         <MapPin className="w-4 h-4 text-gold-600 flex-shrink-0 mt-0.5" />
-                        <span>399 Mili Super Tower-2, Ashkona, Dhaka-1230</span>
+                        <span>Mili Super Tower, 99 Ashkona Bazar, Airport Road, Dhaka</span>
                       </p>
                     </div>
 
@@ -989,7 +990,7 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                     <div className="p-3 bg-[#fdfbf7] rounded-xl border border-gray-200 text-xs">
                       <span className="font-bold text-gray-900 block mb-0.5">🏢 Building Landmark</span>
-                      <p className="text-gray-600">399 Mili Super Tower-2, prominently situated on Hajj Camp Road.</p>
+                      <p className="text-gray-600">Mili Super Tower, 99 Ashkona Bazar, Airport Road, Dhaka.</p>
                     </div>
                     <div className="p-3 bg-[#fdfbf7] rounded-xl border border-gray-200 text-xs">
                       <span className="font-bold text-gray-900 block mb-0.5">🕋 Ashkona Hajj Camp</span>
@@ -1008,7 +1009,7 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                       <span>Need directions on the way? Call Front Desk: <a href="tel:+8801916944212" className="font-bold text-gray-900 hover:text-gold-600 underline">+880 1916-944212</a></span>
                     </div>
                     <a
-                      href={getWhatsAppUrl("Hello Hotel Al Safa, I am on the way to 399 Mili Super Tower-2. Please send road directions.")}
+                      href={getWhatsAppUrl("Hello Hotel Al Safa, I am on the way to Mili Super Tower, 99 Ashkona Bazar, Airport Road, Dhaka. Please send road directions.")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-emerald-700 bg-white border border-emerald-300 hover:bg-emerald-50 px-3 py-1.5 rounded-lg font-bold transition flex-shrink-0"

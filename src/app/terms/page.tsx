@@ -36,7 +36,7 @@ export default function TermsPage() {
       content: (
         <div className="space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>
-            Welcome to <strong>Hotel Al Safa</strong> (operated at 399 Mili Super Tower-2, Ashkona, Hajj Camp Road, Dakshinkhan, Dhaka-1230). By booking a room, checking in at our property, or utilizing our website and online reservation services, you agree to comply with and be bound by these Terms and Conditions, alongside Bangladesh applicable laws and hotel hospitality guidelines.
+            Welcome to <strong>Hotel Al Safa</strong> (operated at Mili Super Tower, 99 Ashkona Bazar, Airport Road, Dhaka). By booking a room, checking in at our property, or utilizing our website and online reservation services, you agree to comply with and be bound by these Terms and Conditions, alongside Bangladesh applicable laws and hotel hospitality guidelines.
           </p>
           <p>
             If you do not agree with any portion of these terms, please contact our 24/7 front desk team before making a reservation or completing your check-in.
@@ -208,7 +208,7 @@ export default function TermsPage() {
           <div className="p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-2 text-xs">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-gold-600" />
-              <span><strong>Hotel Al Safa</strong> — 399 Mili Super Tower-2, Ashkona, Hajj Camp Road, Dakshinkhan, Dhaka-1230</span>
+              <span><strong>Hotel Al Safa</strong> — Mili Super Tower, 99 Ashkona Bazar, Airport Road, Dhaka</span>
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-gold-600" />

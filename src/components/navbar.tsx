@@ -35,7 +35,7 @@ export function TopBar() {
             <span className="text-gray-600 px-2">|</span>
             <span className="flex items-center gap-1.5 px-6 whitespace-nowrap">
               <MapPin className="w-3.5 h-3.5 text-gold-400" />
-              399 Mili Super Tower-2, Ashkona, Dhaka-1230
+              Mili Super Tower, 99 Ashkona Bazar, Airport Road, Dhaka
             </span>
             <span className="text-gray-600 px-2">|</span>
             <span className="flex items-center gap-1.5 px-6 whitespace-nowrap">

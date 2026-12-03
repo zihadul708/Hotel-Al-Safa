@@ -423,7 +423,7 @@ export default function AdminDashboardPage() {
   <div class="header">
     <div>
       <div class="brand">HOTEL AL SAFA INTERNATIONAL</div>
-      <div class="sub">399 Mili Super Tower-2, Ashkona, Dhaka-1230 • +880 1916-944212</div>
+      <div class="sub">Mili Super Tower, 99 Ashkona Bazar, Airport Road, Dhaka • +880 1916-944212</div>
     </div>
     <div style="text-align:right">
       <span class="label">Booking Code</span>
