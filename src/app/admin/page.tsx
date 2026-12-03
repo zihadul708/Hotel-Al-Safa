@@ -1438,62 +1438,6 @@ export default function AdminDashboardPage() {
       </header>
 
       <main className="flex-1 p-6 max-w-7xl mx-auto w-full space-y-6">
-        {/* KPI OVERVIEW METRICS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Card 1: Total Revenue */}
-          <div className="bg-[#0d1627] border border-gray-800 rounded-2xl p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
-              <span className="font-semibold uppercase tracking-wider">Collected Revenue</span>
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold">
-                ৳
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-white">
-              ৳{totalRevenue.toLocaleString()}
-            </div>
-            <p className="text-[11px] text-emerald-400 mt-1 flex items-center gap-1">
-              <TrendingUp className="w-3 h-3" />
-              <span>Direct bKash, Nagad & verified bookings</span>
-            </p>
-          </div>
-
-          {/* Card 2: Active Stays */}
-          <div className="bg-[#0d1627] border border-gray-800 rounded-2xl p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
-              <span className="font-semibold uppercase tracking-wider">Currently In-House</span>
-              <div className="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center">
-                <Users className="w-4 h-4" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-white">{activeCheckIns} Rooms</div>
-            <p className="text-[11px] text-gray-400 mt-1">Checked-in transit guests</p>
-          </div>
-
-          {/* Card 3: Upcoming Check-ins */}
-          <div className="bg-[#0d1627] border border-gray-800 rounded-2xl p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
-              <span className="font-semibold uppercase tracking-wider">Confirmed Arrivals</span>
-              <div className="w-8 h-8 rounded-lg bg-gold-400/15 text-gold-400 flex items-center justify-center">
-                <Calendar className="w-4 h-4" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-white">{confirmedReservations} Bookings</div>
-            <p className="text-[11px] text-gold-400/90 mt-1">Awaiting arrival & check-in</p>
-          </div>
-
-          {/* Card 4: Guest Inquiries */}
-          <div className="bg-[#0d1627] border border-gray-800 rounded-2xl p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
-              <span className="font-semibold uppercase tracking-wider">Guest Inquiries</span>
-              <div className="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center">
-                <MessageSquare className="w-4 h-4" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-white">{inquiries.length} Messages</div>
-            <p className="text-[11px] text-gray-400 mt-1">Shuttle & stay inquiries</p>
-          </div>
-        </div>
-
         {/* Navigation Tabs Bar */}
         <div className="bg-[#0b1220] border border-gray-800 p-2 rounded-2xl shadow-lg">
           <div className="flex flex-wrap items-center gap-2">
