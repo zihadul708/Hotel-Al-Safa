@@ -14,7 +14,7 @@ export const INITIAL_HERO_SLIDES: HeroSlide[] = [
     id: "slide-1",
     image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
     tag: "Airport Transit Hotel & Luxury Facade",
-    title: "Your Peaceful Haven Just 5 Minutes from Dhaka Airport",
+    title: "Your Peaceful Haven Just 5 Minutes from Dhaka Airport & Biman Bondor Railway Station",
     order: 1,
     isActive: true,
   },

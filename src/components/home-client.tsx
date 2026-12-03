@@ -334,7 +334,7 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                     5 Minutes
                   </span>
                   <span className="text-stone-100">
-                    {" "}From Dhaka Airport
+                    {" "}From Dhaka Airport &amp; Biman Bondor Railway Station
                   </span>
                 </h1>
 
