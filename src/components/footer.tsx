@@ -89,7 +89,7 @@ export function Footer() {
             </div>
             <div>
               <h4 className="font-bold text-white text-sm">5 Mins from Airport</h4>
-              <p className="text-xs text-gray-400">Mili Super Tower-2, Ashkona</p>
+              <p className="text-xs text-gray-400">399 Mili Super Tower-2, Ashkona</p>
             </div>
           </div>
 
@@ -281,7 +281,7 @@ export function Footer() {
           <div className="space-y-2.5 text-sm text-gray-400">
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-gold-400 mt-0.5 flex-shrink-0" />
-              <span>Mili Super Tower-2, Ashkona, Hajj Camp Road, Dakshinkhan, Dhaka-1230</span>
+              <span>399 Mili Super Tower-2, Ashkona, Hajj Camp Road, Dakshinkhan, Dhaka-1230</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-gold-400 flex-shrink-0" />

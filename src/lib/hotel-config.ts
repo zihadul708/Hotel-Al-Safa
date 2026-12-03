@@ -3,7 +3,7 @@
 export const HOTEL_CONFIG = {
   name: "Hotel Al Safa International",
   tagline: "Luxury Airport Transit • Dhaka",
-  address: "Mili Super Tower-2, Ashkona, Hajj Camp Road, Dakshinkhan, Dhaka-1230",
+  address: "399 Mili Super Tower-2, Ashkona, Hajj Camp Road, Dakshinkhan, Dhaka-1230",
 
   // Official WhatsApp & Phone
   whatsappNumber: "8801916944212",

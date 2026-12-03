@@ -1213,7 +1213,7 @@ export function BookingModal({
                     <span>Pay at Hotel Al Safa Reception</span>
                   </div>
                   <p className="text-xs text-gray-700 leading-relaxed">
-                    No advance payment is required right now. You can settle the full amount (<strong className="text-gray-900">৳{grandTotal.toLocaleString()} BDT</strong>) in Cash or by Card during check-in at our front desk located at <strong className="text-gray-900">Mili Super Tower-2, Ashkona, Dhaka</strong>.
+                    No advance payment is required right now. You can settle the full amount (<strong className="text-gray-900">৳{grandTotal.toLocaleString()} BDT</strong>) in Cash or by Card during check-in at our front desk located at <strong className="text-gray-900">399 Mili Super Tower-2, Ashkona, Dhaka-1230</strong>.
                   </p>
                   <div className="bg-white p-3 rounded-xl border border-amber-200 text-[11px] text-gray-700 space-y-1">
                     <p>• Accepted currencies: BDT (Bangladeshi Taka), USD, SAR, AED, EUR, GBP, MYR.</p>
@@ -1381,7 +1381,7 @@ export function BookingModal({
                 </div>
 
                 <div className="border-t border-gray-200 pt-3 text-[11px] text-gray-600 space-y-1">
-                  <p>📍 Location: Mili Super Tower-2, Ashkona, Airport Road, Dhaka-1230</p>
+                  <p>📍 Location: 399 Mili Super Tower-2, Ashkona, Dhaka-1230</p>
                   <p>📞 24/7 Front Desk: +880 1916-944212</p>
                   <p>✉️ Email: {HOTEL_CONFIG.email}</p>
                 </div>

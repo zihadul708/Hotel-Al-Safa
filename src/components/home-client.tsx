@@ -147,16 +147,16 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
     activeCategory === "ALL"
       ? safeRooms
       : safeRooms.filter((r) => {
-          const cat = r.category?.toUpperCase() || "";
-          const name = r.name?.toUpperCase() || "";
-          const target = activeCategory.toUpperCase();
-          if (target === "DELUXE") return r.isAc;
-          if (target === "ECONOMY") return !r.isAc;
-          if (target === "COUPLE") return name.includes("COUPLE") || cat.includes("COUPLE");
-          if (target === "FAMILY") return name.includes("FAMILY") || cat.includes("FAMILY");
-          if (target === "SINGLE") return name.includes("SINGLE") || cat.includes("SINGLE");
-          return cat === target;
-        });
+        const cat = r.category?.toUpperCase() || "";
+        const name = r.name?.toUpperCase() || "";
+        const target = activeCategory.toUpperCase();
+        if (target === "DELUXE") return r.isAc;
+        if (target === "ECONOMY") return !r.isAc;
+        if (target === "COUPLE") return name.includes("COUPLE") || cat.includes("COUPLE");
+        if (target === "FAMILY") return name.includes("FAMILY") || cat.includes("FAMILY");
+        if (target === "SINGLE") return name.includes("SINGLE") || cat.includes("SINGLE");
+        return cat === target;
+      });
 
   const displayedRooms = showAllRooms ? filteredRooms : filteredRooms.slice(0, 6);
 
@@ -255,11 +255,10 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                 return (
                   <div
                     key={slide.id || index}
-                    className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
-                      isActive
+                    className={`absolute inset-0 transition-all duration-1000 ease-in-out ${isActive
                         ? "opacity-100 scale-105 z-10"
                         : "opacity-0 scale-100 z-0 pointer-events-none"
-                    }`}
+                      }`}
                   >
                     <Image
                       src={optimizeImageUrl(slide.image, 1920)}
@@ -364,11 +363,10 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                       key={slide.id || idx}
                       onClick={() => setCurrentSlide(idx)}
                       aria-label={`Go to hero slide ${idx + 1}`}
-                      className={`transition-all duration-300 rounded-full h-2 sm:h-2.5 ${
-                        idx === safeCurrentSlide
+                      className={`transition-all duration-300 rounded-full h-2 sm:h-2.5 ${idx === safeCurrentSlide
                           ? "w-7 sm:w-9 bg-gold-400 shadow-md shadow-gold-400/50"
                           : "w-2 sm:w-2.5 bg-white/40 hover:bg-white/70"
-                      }`}
+                        }`}
                     />
                   ))}
                   <span className="text-[11px] text-gold-300/80 ml-1.5 sm:ml-2 font-mono">
@@ -397,11 +395,11 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                   Luxury Accommodations
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-serif font-bold text-gray-900">
-                  Explore Our Rooms & Suites
+                  Explore Our Rooms
                 </h2>
                 <p className="text-gray-600 text-sm sm:text-base">
-                  From budget-friendly non-AC transit rooms to lavish presidential suites, every room is
-                  furnished with premium bedding, hot geysers, and sound insulation.
+                  From budget-friendly non-AC transit rooms. Every room is
+                  furnished with premium bedding. 
                 </p>
 
                 {/* Filter Tabs */}
@@ -420,11 +418,10 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                         setActiveCategory(tab.value);
                         setShowAllRooms(false);
                       }}
-                      className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition ${
-                        activeCategory === tab.value
+                      className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition ${activeCategory === tab.value
                           ? "bg-[#0b111e] text-gold-400 shadow-md"
                           : "bg-white text-gray-600 hover:text-black border border-gray-200"
-                      }`}
+                        }`}
                     >
                       {tab.label}
                     </button>
@@ -464,11 +461,10 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                           {/* AC Badge */}
                           <div className="absolute top-3 left-3">
                             <span
-                              className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow ${
-                                room.isAc
+                              className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow ${room.isAc
                                   ? "bg-cyan-900/90 text-cyan-200 border border-cyan-700"
                                   : "bg-gray-900/90 text-gray-300 border border-gray-700"
-                              }`}
+                                }`}
                             >
                               {room.isAc ? "Air Conditioned" : "Non-AC Economy"}
                             </span>
@@ -657,7 +653,7 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                       className="object-cover hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                    
+
                     <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 text-white">
                       <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-gold-300 font-semibold block mb-1">
                         Ashkona, Hajj Camp Road, Dhaka
@@ -711,13 +707,25 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
 
                 <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-gray-600 leading-relaxed">
                   <p>
-                    Gracefully positioned in Ashkona (Mili Super Tower-2), directly opposite the historic <strong>Ashkona Hajj Camp</strong> and merely <strong>5 minutes from Hazrat Shahjalal International Airport</strong>, <strong>Hotel Al Safa International</strong> was established with a singular devotion: to provide an authentic sanctuary of peace, dignity, and sincere Bangladeshi hospitality for international travelers and pilgrims.
+                    Welcome to <strong>Hotel AL SAFA INTERNATIONAL</strong>, a comfortable and affordable residential hotel located in Ashkona, Dhaka, just beside the east side of the <strong>Hajj Camp</strong>. We are committed to providing clean, safe, and quality accommodation for travelers, business guests, families, and transit passengers.
                   </p>
                   <p>
-                    We understand that flight layovers, long-haul journeys, and sacred pilgrimages demand quietude and seamless convenience. Located outside congested central Dhaka traffic, Hotel Al Safa is engineered for restful silence—featuring soundproof AC rooms, 24-hour hot geysers, high-speed fiber Wi-Fi, and 100% round-the-clock power generator backup.
+                    Our hotel offers well-furnished rooms, a peaceful environment, friendly service, and 24-hour support to ensure a pleasant stay for every guest. With convenient access to Dhaka Airport and other important locations, Hotel AL SAFA INTERNATIONAL is an ideal choice for both short and long stays.
                   </p>
                   <p>
-                    Whether embarking on an Umrah or Hajj journey, resting between flight connections, or visiting Dhaka for business, our 24/7 reception desk welcomes you warmly at any hour of the day or night.
+                    Guest satisfaction is our highest priority. We always strive to maintain cleanliness, comfort, security, and excellent hospitality.
+                  </p>
+                  <div className="pt-1 space-y-1 text-gray-700 font-medium">
+                    <p>📍 Location: Ashkona, East Side of Hajj Camp, Dhaka</p>
+                    <p>
+                      📞 Room Booking:{" "}
+                      <a href="tel:+8801916944212" className="text-gold-700 hover:underline font-semibold">
+                        01916-944212
+                      </a>
+                    </p>
+                  </div>
+                  <p className="font-semibold text-gray-800">
+                    Stay with comfort. Stay with confidence. Stay at Hotel AL SAFA INTERNATIONAL.
                   </p>
                 </div>
 
@@ -850,7 +858,7 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                   Connected to Dhaka's Major Gateways
                 </h2>
                 <p className="text-gray-600 text-sm">
-                  Situated in Ashkona (Mili Super Tower-2), right next to the airport terminal and Hajj camp.
+                  Situated in Ashkona (399 Mili Super Tower-2), right next to the airport terminal and Hajj camp.
                 </p>
               </div>
             </FadeIn>
@@ -940,12 +948,12 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                       <h3 className="font-serif font-bold text-xl text-gray-900 flex items-center gap-2">
                         <span>Hotel Al Safa International</span>
                         <span className="text-xs font-sans font-normal text-gold-700 bg-gold-50 px-2 py-0.5 rounded border border-gold-200">
-                          Mili Super Tower-2
+                          399 Mili Super Tower-2
                         </span>
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-600 mt-1 flex items-start gap-1.5">
                         <MapPin className="w-4 h-4 text-gold-600 flex-shrink-0 mt-0.5" />
-                        <span>Mili Super Tower-2, Ashkona, Hajj Camp Road, Dakshinkhan, Dhaka-1230</span>
+                        <span>399 Mili Super Tower-2, Ashkona, Dhaka-1230</span>
                       </p>
                     </div>
 
@@ -1002,7 +1010,7 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                     <div className="p-3 bg-[#fdfbf7] rounded-xl border border-gray-200 text-xs">
                       <span className="font-bold text-gray-900 block mb-0.5">🏢 Building Landmark</span>
-                      <p className="text-gray-600">Mili Super Tower-2, prominently situated on Hajj Camp Road.</p>
+                      <p className="text-gray-600">399 Mili Super Tower-2, prominently situated on Hajj Camp Road.</p>
                     </div>
                     <div className="p-3 bg-[#fdfbf7] rounded-xl border border-gray-200 text-xs">
                       <span className="font-bold text-gray-900 block mb-0.5">🕋 Ashkona Hajj Camp</span>
@@ -1021,7 +1029,7 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                       <span>Need directions on the way? Call Front Desk: <a href="tel:+8801916944212" className="font-bold text-gray-900 hover:text-gold-600 underline">+880 1916-944212</a></span>
                     </div>
                     <a
-                      href={getWhatsAppUrl("Hello Hotel Al Safa, I am on the way to Mili Super Tower-2. Please send road directions.")}
+                      href={getWhatsAppUrl("Hello Hotel Al Safa, I am on the way to 399 Mili Super Tower-2. Please send road directions.")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-emerald-700 bg-white border border-emerald-300 hover:bg-emerald-50 px-3 py-1.5 rounded-lg font-bold transition flex-shrink-0"
