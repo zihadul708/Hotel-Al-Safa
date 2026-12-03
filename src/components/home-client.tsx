@@ -62,7 +62,6 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
   const [rooms, setRooms] = useState<RoomTypeData[]>([]);
   const [loadingRooms, setLoadingRooms] = useState(true);
   const [activeCategory, setActiveCategory] = useState<string>("ALL");
-  const [showAllRooms, setShowAllRooms] = useState(false);
 
   // Dynamic Hero Moving Slides State (initialized from server-fetched custom slides, never defaults)
   const [slides, setSlides] = useState<HeroSlide[]>(initialSlides);
@@ -158,7 +157,7 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
         return cat === target;
       });
 
-  const displayedRooms = showAllRooms ? filteredRooms : filteredRooms.slice(0, 6);
+  const displayedRooms = [...filteredRooms].sort((a, b) => Number(Boolean(b.isAc)) - Number(Boolean(a.isAc)));
 
   const quickBookingBar = (
     <div className="bg-[#0b1220]/90 lg:bg-[#0b1220]/80 backdrop-blur-xl border border-gold-500/30 rounded-2xl p-3.5 sm:p-4 shadow-2xl text-left">
@@ -416,7 +415,6 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                       key={tab.value}
                       onClick={() => {
                         setActiveCategory(tab.value);
-                        setShowAllRooms(false);
                       }}
                       className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition ${activeCategory === tab.value
                           ? "bg-[#0b111e] text-gold-400 shadow-md"
@@ -546,25 +544,6 @@ export default function HomeClient({ initialSlides = [] }: { initialSlides?: Her
                   );
                 })}
               </StaggerGroup>
-            )}
-
-            {/* View More / Directory Buttons when more than 6 rooms exist */}
-            {filteredRooms.length > 6 && (
-              <div className="mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button
-                  onClick={() => setShowAllRooms(!showAllRooms)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#0b111e] text-gray-800 hover:text-gold-400 border border-gray-300 hover:border-gold-500/50 font-semibold text-xs sm:text-sm tracking-wider transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
-                >
-                  <span>{showAllRooms ? "Show Fewer (6 Rooms)" : `View More Rooms (${filteredRooms.length})`}</span>
-                </button>
-                <Link
-                  href="/rooms"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0b111e] hover:bg-gold-500 text-gold-400 hover:text-black border border-gold-500/40 font-bold text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-md hover:shadow-lg group"
-                >
-                  <span>Browse Full Directory & Filter</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
             )}
           </div>
         </section>
