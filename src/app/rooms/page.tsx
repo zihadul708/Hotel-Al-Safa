@@ -110,12 +110,12 @@ export default function RoomsPage() {
       <main className="flex-1">
         {/* Hero Header */}
         <section className="relative py-16 sm:py-24 bg-[#090f1d] text-white overflow-hidden">
-          <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 z-0 flex items-center justify-center">
             <Image
-              src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=2000&q=80"
-              alt="Rooms at Hotel Al Safa"
+              src="/logo.png"
+              alt="Hotel Al Safa Logo"
               fill
-              className="object-cover opacity-25"
+              className="object-contain opacity-15 p-6"
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#090f1d] via-[#090f1d]/70 to-transparent" />
