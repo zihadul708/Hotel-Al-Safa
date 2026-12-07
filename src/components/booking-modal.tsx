@@ -88,9 +88,13 @@ export function BookingModal({
 
   // Payment
   const [paymentMethod, setPaymentMethod] = useState<"BKASH" | "NAGAD" | "BANK_TRANSFER" | "PAY_AT_HOTEL">("BKASH");
+  const [paymentType, setPaymentType] = useState<"FULL" | "ADVANCE">("FULL");
+  const [customAdvanceAmount, setCustomAdvanceAmount] = useState<string>("");
   const [senderAccount, setSenderAccount] = useState("");
   const [transactionId, setTransactionId] = useState("");
+  const [paymentVerificationError, setPaymentVerificationError] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const verificationSectionRef = React.useRef<HTMLDivElement | null>(null);
 
   const handleCopy = (text: string, key: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -156,6 +160,11 @@ export function BookingModal({
 
   // Direct Total (No VAT / Service surcharge added)
   const grandTotal = roomCost;
+  const defaultAdvanceAmount = Math.max(Math.min(500, grandTotal), Math.round(grandTotal * 0.5));
+  const parsedAdvance = customAdvanceAmount.trim() === "" ? defaultAdvanceAmount : Number(customAdvanceAmount);
+  const advanceAmount = Number.isFinite(parsedAdvance) ? Math.max(0, Math.min(grandTotal, Math.round(parsedAdvance))) : defaultAdvanceAmount;
+  const payableAmount = paymentMethod === "PAY_AT_HOTEL" ? 0 : paymentType === "ADVANCE" ? advanceAmount : grandTotal;
+  const remainingDue = Math.max(0, grandTotal - payableAmount);
 
   const handleNextStep1 = () => {
     setErrorMsg("");
@@ -199,14 +208,30 @@ export function BookingModal({
 
   const handleConfirmBooking = async () => {
     setErrorMsg("");
+    setPaymentVerificationError("");
 
     if (paymentMethod !== "PAY_AT_HOTEL") {
+      if (paymentType === "ADVANCE") {
+        const minAdvance = Math.min(500, grandTotal);
+        if (!Number.isFinite(advanceAmount) || advanceAmount < minAdvance || advanceAmount > grandTotal) {
+          const msg = `Please enter a valid advance amount between ৳${minAdvance.toLocaleString()} and ৳${grandTotal.toLocaleString()} (সঠিক অগ্রিম টাকার পরিমাণ লিখুন)।`;
+          setPaymentVerificationError(msg);
+          setErrorMsg(msg);
+          return;
+        }
+      }
       if (!senderAccount.trim()) {
-        setErrorMsg("Please enter your sender account/phone number for payment verification (পেমেন্ট ভেরিফিকেশনের জন্য আপনার প্রেরক নম্বর/অ্যাকাউন্ট দিন)।");
+        const msg = "Please enter your sender account/phone number for payment verification (পেমেন্ট ভেরিফিকেশনের জন্য আপনার প্রেরক নম্বর/অ্যাকাউন্ট দিন)।";
+        setPaymentVerificationError(msg);
+        setErrorMsg(msg);
+        verificationSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
       if (!transactionId.trim()) {
-        setErrorMsg("Transaction ID is required for online payment (অনলাইনে টাকা পরিশোধ করলে Transaction ID অবশ্যই দিতে হবে)।");
+        const msg = "Transaction ID is required for online payment (অনলাইনে টাকা পরিশোধ করলে Transaction ID অবশ্যই দিতে হবে)।";
+        setPaymentVerificationError(msg);
+        setErrorMsg(msg);
+        verificationSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
     }
@@ -215,12 +240,20 @@ export function BookingModal({
 
     try {
       const paymentNoteParts: string[] = [];
+      if (paymentMethod !== "PAY_AT_HOTEL" && paymentType === "ADVANCE") {
+        paymentNoteParts.push(`Advance Paid: ৳${payableAmount.toLocaleString()} (Due at Check-in: ৳${remainingDue.toLocaleString()})`);
+      }
       if (senderAccount.trim()) paymentNoteParts.push(`Sender: ${senderAccount.trim()}`);
       if (transactionId.trim()) paymentNoteParts.push(`TrxID/Ref: ${transactionId.trim()}`);
       if (specialRequests.trim()) paymentNoteParts.push(`Note: ${specialRequests.trim()}`);
       const combinedNotes = paymentNoteParts.length > 0 ? paymentNoteParts.join(" | ") : (specialRequests || null);
 
       const isPrepaid = paymentMethod !== "PAY_AT_HOTEL";
+      const computedPaymentStatus = !isPrepaid
+        ? "PENDING"
+        : payableAmount < grandTotal
+        ? "PARTIAL"
+        : "PAID";
       const finalOccupation = (occupation === "Other" ? customOccupation.trim() : occupation) || "Private Service";
       const finalPurpose = (purposeOfTravel === "Other" ? customPurpose.trim() : purposeOfTravel) || "Transit";
       const finalNationality = isForeigner ? (nationality.trim() || "Foreign National") : "Bangladeshi";
@@ -242,8 +275,8 @@ export function BookingModal({
         adults,
         children,
         totalAmount: grandTotal,
-        paidAmount: isPrepaid ? grandTotal : 0,
-        paymentStatus: isPrepaid ? "PAID" : "PENDING",
+        paidAmount: isPrepaid ? payableAmount : 0,
+        paymentStatus: computedPaymentStatus,
         paymentMethod,
         specialRequests: combinedNotes,
         airportTransfer: false,
@@ -917,6 +950,98 @@ export function BookingModal({
                 </button>
               </div>
 
+              {/* Full Payment vs Advance Payment Option (for Online Methods) */}
+              {paymentMethod !== "PAY_AT_HOTEL" && (
+                <div className="bg-white p-4 rounded-2xl border border-gold-500/35 shadow-sm space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-800">
+                      Payment Amount Option (পেমেন্টের ধরন)
+                    </span>
+                    <span className="text-[11px] text-amber-700 font-semibold">
+                      Total: ৳{grandTotal.toLocaleString()}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPaymentType("FULL");
+                        setPaymentVerificationError("");
+                      }}
+                      className={`p-3 rounded-xl border-2 text-left transition flex items-center justify-between ${
+                        paymentType === "FULL"
+                          ? "border-gold-500 bg-gold-50/70 shadow-sm"
+                          : "border-gray-200 bg-gray-50/50 hover:border-gray-300"
+                      }`}
+                    >
+                      <div>
+                        <div className="text-xs sm:text-sm font-bold text-gray-900">
+                          Full Payment (সম্পূর্ণ পেমেন্ট)
+                        </div>
+                        <div className="text-[11px] text-gray-600">Pay 100% now • Zero due at check-in</div>
+                      </div>
+                      <div className="text-sm font-extrabold text-amber-800 ml-2">
+                        ৳{grandTotal.toLocaleString()}
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPaymentType("ADVANCE");
+                        if (!customAdvanceAmount) {
+                          setCustomAdvanceAmount(String(defaultAdvanceAmount));
+                        }
+                        setPaymentVerificationError("");
+                      }}
+                      className={`p-3 rounded-xl border-2 text-left transition flex items-center justify-between ${
+                        paymentType === "ADVANCE"
+                          ? "border-gold-500 bg-gold-50/70 shadow-sm"
+                          : "border-gray-200 bg-gray-50/50 hover:border-gray-300"
+                      }`}
+                    >
+                      <div>
+                        <div className="text-xs sm:text-sm font-bold text-gray-900">
+                          Advance Payment (অগ্রিম পেমেন্ট)
+                        </div>
+                        <div className="text-[11px] text-gray-600">Pay partial now • Rest at hotel</div>
+                      </div>
+                      <div className="text-sm font-extrabold text-amber-800 ml-2">
+                        ৳{advanceAmount.toLocaleString()}
+                      </div>
+                    </button>
+                  </div>
+
+                  {paymentType === "ADVANCE" && (
+                    <div className="pt-2 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex-1">
+                        <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                          Advance Amount (অগ্রিম টাকার পরিমাণ — সর্বনিম্ন ৳{Math.min(500, grandTotal).toLocaleString()}):
+                        </label>
+                        <div className="relative max-w-xs">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-500">৳</span>
+                          <input
+                            type="number"
+                            min={Math.min(500, grandTotal)}
+                            max={grandTotal}
+                            value={customAdvanceAmount === "" ? defaultAdvanceAmount : customAdvanceAmount}
+                            onChange={(e) => {
+                              setCustomAdvanceAmount(e.target.value);
+                              setPaymentVerificationError("");
+                            }}
+                            className="w-full bg-white border border-gray-300 focus:border-gold-500 rounded-lg pl-7 pr-3 py-1.5 text-xs font-bold text-gray-900 focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                      <div className="text-xs bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-amber-900">
+                        Due at Check-in: <strong>৳{remainingDue.toLocaleString()}</strong>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* bKash Payment Details */}
               {paymentMethod === "BKASH" && (
                 <div className="p-4 bg-pink-50/70 border border-[#E2136E]/30 rounded-2xl space-y-4">
@@ -959,7 +1084,7 @@ export function BookingModal({
                       <div className="text-[11px] text-gray-600 space-y-0.5 border-t border-gray-100 pt-2">
                         <p>1. Open bKash App ➔ <strong className="text-gray-900">Make Payment</strong></p>
                         <p>2. Enter Number: <strong className="text-[#E2136E] font-mono">01615383839</strong></p>
-                        <p>3. Enter Amount: <strong className="text-amber-700">৳{grandTotal.toLocaleString()}</strong></p>
+                        <p>3. Enter Amount: <strong className="text-amber-700">৳{payableAmount.toLocaleString()}</strong></p>
                         <p>4. Reference: <strong className="text-gray-900">Al Safa</strong></p>
                       </div>
                     </div>
@@ -994,40 +1119,65 @@ export function BookingModal({
                       <div className="text-[11px] text-gray-600 space-y-0.5 border-t border-gray-100 pt-2">
                         <p>1. Open bKash App ➔ <strong className="text-gray-900">Send Money</strong></p>
                         <p>2. Enter Number: <strong className="text-[#E2136E] font-mono">01965900482</strong></p>
-                        <p>3. Enter Amount: <strong className="text-amber-700">৳{grandTotal.toLocaleString()}</strong></p>
+                        <p>3. Enter Amount: <strong className="text-amber-700">৳{payableAmount.toLocaleString()}</strong></p>
                         <p>4. Enter your PIN to confirm</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Verification fields */}
-                  <div className="border-t border-[#E2136E]/20 pt-3">
+                  <div ref={verificationSectionRef} className="border-t border-[#E2136E]/20 pt-3">
                     <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                      Payment Verification Details:
+                      Payment Verification Details: <span className="text-red-600">* (বাধ্যতামূলক)</span>
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <input
                           type="tel"
+                          required
                           placeholder="Your Sender bKash Number (e.g. 017XXXXXXXX)"
                           value={senderAccount}
-                          onChange={(e) => setSenderAccount(e.target.value)}
-                          className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#E2136E]"
+                          onChange={(e) => {
+                            setSenderAccount(e.target.value);
+                            if (paymentVerificationError) setPaymentVerificationError("");
+                            if (errorMsg) setErrorMsg("");
+                          }}
+                          className={`w-full bg-white border rounded-lg px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none ${
+                            paymentVerificationError && !senderAccount.trim()
+                              ? "border-red-500 ring-2 ring-red-200"
+                              : "border-gray-300 focus:border-[#E2136E]"
+                          }`}
                         />
                       </div>
                       <div>
                         <input
                           type="text"
+                          required
                           placeholder="Transaction ID / TrxID (e.g. 9K48FA2B)"
                           value={transactionId}
-                          onChange={(e) => setTransactionId(e.target.value.toUpperCase())}
-                          className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs text-gray-900 uppercase placeholder:normal-case placeholder:text-gray-400 focus:outline-none focus:border-[#E2136E]"
+                          onChange={(e) => {
+                            setTransactionId(e.target.value.toUpperCase());
+                            if (paymentVerificationError) setPaymentVerificationError("");
+                            if (errorMsg) setErrorMsg("");
+                          }}
+                          className={`w-full bg-white border rounded-lg px-3 py-2 text-xs text-gray-900 uppercase placeholder:normal-case placeholder:text-gray-400 focus:outline-none ${
+                            paymentVerificationError && !transactionId.trim()
+                              ? "border-red-500 ring-2 ring-red-200"
+                              : "border-gray-300 focus:border-[#E2136E]"
+                          }`}
                         />
                       </div>
                     </div>
-                    <p className="text-[11px] text-gray-600 mt-1.5">
-                      Provide your sender bKash number and TrxID for swift voucher validation by our front desk.
-                    </p>
+                    {paymentVerificationError ? (
+                      <div className="mt-2 p-2.5 bg-red-50 border border-red-300 text-red-800 text-xs rounded-lg flex items-center gap-2 font-semibold">
+                        <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
+                        <span>{paymentVerificationError}</span>
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-amber-800 font-medium mt-1.5">
+                        Please enter your sender account/phone number &amp; TrxID for payment verification (পেমেন্ট ভেরিফিকেশনের জন্য আপনার প্রেরক নম্বর/অ্যাকাউন্ট এবং TrxID দেওয়া বাধ্যতামূলক)।
+                      </p>
+                    )}
                   </div>
                 </div>
               )}
@@ -1073,39 +1223,64 @@ export function BookingModal({
                       <p>1. Open Nagad App or dial <strong className="text-[#D97706] font-mono">*167#</strong></p>
                       <p>2. Select <strong className="text-gray-900">Send Money</strong></p>
                       <p>3. Enter Number: <strong className="text-[#D97706] font-mono">01615383839</strong></p>
-                      <p>4. Enter Amount: <strong className="text-amber-700">৳{grandTotal.toLocaleString()}</strong></p>
+                      <p>4. Enter Amount: <strong className="text-amber-700">৳{payableAmount.toLocaleString()}</strong></p>
                       <p>5. Reference: <strong className="text-gray-900">Al Safa</strong></p>
                     </div>
                   </div>
 
                   {/* Verification fields */}
-                  <div className="border-t border-[#F7941D]/25 pt-3">
+                  <div ref={verificationSectionRef} className="border-t border-[#F7941D]/25 pt-3">
                     <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                      Payment Verification Details:
+                      Payment Verification Details: <span className="text-red-600">* (বাধ্যতামূলক)</span>
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <input
                           type="tel"
+                          required
                           placeholder="Your Sender Nagad Number (e.g. 01XXXXXXXXX)"
                           value={senderAccount}
-                          onChange={(e) => setSenderAccount(e.target.value)}
-                          className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#F7941D]"
+                          onChange={(e) => {
+                            setSenderAccount(e.target.value);
+                            if (paymentVerificationError) setPaymentVerificationError("");
+                            if (errorMsg) setErrorMsg("");
+                          }}
+                          className={`w-full bg-white border rounded-lg px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none ${
+                            paymentVerificationError && !senderAccount.trim()
+                              ? "border-red-500 ring-2 ring-red-200"
+                              : "border-gray-300 focus:border-[#F7941D]"
+                          }`}
                         />
                       </div>
                       <div>
                         <input
                           type="text"
+                          required
                           placeholder="Nagad Transaction ID / TrxID (e.g. 7H29BV3M)"
                           value={transactionId}
-                          onChange={(e) => setTransactionId(e.target.value.toUpperCase())}
-                          className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs text-gray-900 uppercase placeholder:normal-case placeholder:text-gray-400 focus:outline-none focus:border-[#F7941D]"
+                          onChange={(e) => {
+                            setTransactionId(e.target.value.toUpperCase());
+                            if (paymentVerificationError) setPaymentVerificationError("");
+                            if (errorMsg) setErrorMsg("");
+                          }}
+                          className={`w-full bg-white border rounded-lg px-3 py-2 text-xs text-gray-900 uppercase placeholder:normal-case placeholder:text-gray-400 focus:outline-none ${
+                            paymentVerificationError && !transactionId.trim()
+                              ? "border-red-500 ring-2 ring-red-200"
+                              : "border-gray-300 focus:border-[#F7941D]"
+                          }`}
                         />
                       </div>
                     </div>
-                    <p className="text-[11px] text-gray-600 mt-1.5">
-                      Provide your sender Nagad number and TrxID for instant booking confirmation.
-                    </p>
+                    {paymentVerificationError ? (
+                      <div className="mt-2 p-2.5 bg-red-50 border border-red-300 text-red-800 text-xs rounded-lg flex items-center gap-2 font-semibold">
+                        <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
+                        <span>{paymentVerificationError}</span>
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-amber-800 font-medium mt-1.5">
+                        Please enter your sender account/phone number &amp; TrxID for payment verification (পেমেন্ট ভেরিফিকেশনের জন্য আপনার প্রেরক নম্বর/অ্যাকাউন্ট এবং TrxID দেওয়া বাধ্যতামূলক)।
+                      </p>
+                    )}
                   </div>
                 </div>
               )}
@@ -1187,33 +1362,58 @@ export function BookingModal({
                   </div>
 
                   {/* Verification fields */}
-                  <div className="border-t border-emerald-200 pt-3">
+                  <div ref={verificationSectionRef} className="border-t border-emerald-200 pt-3">
                     <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                      Deposit / Transfer Proof Details:
+                      Payment Verification Details: <span className="text-red-600">* (বাধ্যতামূলক)</span>
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <input
                           type="text"
+                          required
                           placeholder="Depositor Name & Bank (e.g. Tanvir - City Touch)"
                           value={senderAccount}
-                          onChange={(e) => setSenderAccount(e.target.value)}
-                          className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-emerald-600"
+                          onChange={(e) => {
+                            setSenderAccount(e.target.value);
+                            if (paymentVerificationError) setPaymentVerificationError("");
+                            if (errorMsg) setErrorMsg("");
+                          }}
+                          className={`w-full bg-white border rounded-lg px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none ${
+                            paymentVerificationError && !senderAccount.trim()
+                              ? "border-red-500 ring-2 ring-red-200"
+                              : "border-gray-300 focus:border-emerald-600"
+                          }`}
                         />
                       </div>
                       <div>
                         <input
                           type="text"
+                          required
                           placeholder="Deposit Slip / Transaction Ref / TrxID"
                           value={transactionId}
-                          onChange={(e) => setTransactionId(e.target.value)}
-                          className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-emerald-600"
+                          onChange={(e) => {
+                            setTransactionId(e.target.value);
+                            if (paymentVerificationError) setPaymentVerificationError("");
+                            if (errorMsg) setErrorMsg("");
+                          }}
+                          className={`w-full bg-white border rounded-lg px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none ${
+                            paymentVerificationError && !transactionId.trim()
+                              ? "border-red-500 ring-2 ring-red-200"
+                              : "border-gray-300 focus:border-emerald-600"
+                          }`}
                         />
                       </div>
                     </div>
-                    <p className="text-[11px] text-gray-600 mt-1.5">
-                      You may also send a snapshot of your deposit slip to our official WhatsApp: <strong className="text-emerald-800 font-mono">01916944212</strong>.
-                    </p>
+                    {paymentVerificationError ? (
+                      <div className="mt-2 p-2.5 bg-red-50 border border-red-300 text-red-800 text-xs rounded-lg flex items-center gap-2 font-semibold">
+                        <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
+                        <span>{paymentVerificationError}</span>
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-amber-800 font-medium mt-1.5">
+                        Please enter your sender account/depositor name &amp; TrxID for payment verification (পেমেন্ট ভেরিফিকেশনের জন্য আপনার প্রেরক অ্যাকাউন্ট এবং TrxID দেওয়া বাধ্যতামূলক)। You can also send slip snapshot to WhatsApp: <strong className="text-emerald-800 font-mono">01916944212</strong>.
+                      </p>
+                    )}
                   </div>
                 </div>
               )}
@@ -1242,10 +1442,23 @@ export function BookingModal({
                   <span>{currentRoom?.name} ({nights} Night{nights > 1 ? "s" : ""})</span>
                   <span>৳{roomCost.toLocaleString()}</span>
                 </div>
-                <div className="border-t border-gray-200 pt-2 flex justify-between font-extrabold text-base text-amber-800">
-                  <span>Total Amount to Pay</span>
-                  <span>৳{grandTotal.toLocaleString()}</span>
-                </div>
+                {paymentMethod !== "PAY_AT_HOTEL" && paymentType === "ADVANCE" ? (
+                  <>
+                    <div className="border-t border-gray-200 pt-2 flex justify-between font-extrabold text-base text-amber-800">
+                      <span>Advance Payment (Pay Now)</span>
+                      <span>৳{payableAmount.toLocaleString()}</span>
+                    </div>
+                    <div className="flex justify-between text-gray-600 font-semibold">
+                      <span>Remaining Due at Check-in</span>
+                      <span>৳{remainingDue.toLocaleString()}</span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="border-t border-gray-200 pt-2 flex justify-between font-extrabold text-base text-amber-800">
+                    <span>Total Amount to Pay</span>
+                    <span>৳{grandTotal.toLocaleString()}</span>
+                  </div>
+                )}
               </div>
 
               {/* Submit Buttons */}
@@ -1271,6 +1484,8 @@ export function BookingModal({
                       <span>
                         {paymentMethod === "PAY_AT_HOTEL"
                           ? "Confirm Reservation (Pay at Hotel)"
+                          : paymentType === "ADVANCE"
+                          ? `Pay Advance ৳${payableAmount.toLocaleString()} & Confirm`
                           : `Pay ৳${grandTotal.toLocaleString()} & Confirm`}
                       </span>
                     </>
@@ -1308,7 +1523,11 @@ export function BookingModal({
                     </span>
                   </div>
                   <span className="bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs px-2.5 py-1 rounded-full font-bold">
-                    {confirmedBooking.paymentStatus === "PAID" ? "PAID & GUARANTEED" : "CONFIRMED (PAY ON ARRIVAL)"}
+                    {confirmedBooking.paymentStatus === "PAID"
+                      ? "PAID & GUARANTEED"
+                      : confirmedBooking.paymentStatus === "PARTIAL"
+                      ? `ADVANCE PAID (৳${Number(confirmedBooking.paidAmount || 0).toLocaleString()})`
+                      : "CONFIRMED (PAY ON ARRIVAL)"}
                   </span>
                 </div>
 

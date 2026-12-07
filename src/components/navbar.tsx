@@ -74,8 +74,8 @@ export function Navbar({ onOpenBooking }: { onOpenBooking?: () => void }) {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "glass-nav shadow-xl border-b border-gold-500/20 py-2"
-          : "bg-[#0b111e] py-2.5 sm:py-3.5 border-b border-gray-800"
+          ? "glass-nav shadow-lg border-b border-gold-500/25 py-2"
+          : "bg-white py-2.5 sm:py-3.5 border-b border-gray-200"
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-4 flex items-center justify-between">
@@ -86,15 +86,15 @@ export function Navbar({ onOpenBooking }: { onOpenBooking?: () => void }) {
               src="/logo.png"
               alt="Hotel Al Safa Logo"
               fill
-              className="object-contain drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)]"
+              className="object-contain drop-shadow-sm"
               priority
             />
           </div>
           <div>
-            <span className="text-base sm:text-lg md:text-xl font-serif font-bold text-white tracking-wide block leading-tight group-hover:text-gold-300 transition-colors">
+            <span className="text-base sm:text-lg md:text-xl font-serif font-bold text-gray-900 tracking-wide block leading-tight group-hover:text-gold-600 transition-colors">
               Hotel Al Safa International
             </span>
-            <span className="text-[9px] sm:text-[10px] md:text-[11px] text-gold-400 tracking-[0.14em] sm:tracking-[0.18em] uppercase font-semibold block mt-0.5">
+            <span className="text-[9px] sm:text-[10px] md:text-[11px] text-gold-600 tracking-[0.14em] sm:tracking-[0.18em] uppercase font-semibold block mt-0.5">
               Luxury Airport Transit • Dhaka
             </span>
           </div>
@@ -106,10 +106,10 @@ export function Navbar({ onOpenBooking }: { onOpenBooking?: () => void }) {
             <Link
               key={link.label}
               href={link.href}
-              className="text-xs xl:text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors uppercase tracking-wider relative group py-1 whitespace-nowrap"
+              className="text-xs xl:text-sm font-medium text-gray-700 hover:text-gold-600 transition-colors uppercase tracking-wider relative group py-1 whitespace-nowrap"
             >
               {link.label}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-400 transition-all duration-300 group-hover:w-full" />
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gold-500 transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
         </nav>
@@ -128,7 +128,7 @@ export function Navbar({ onOpenBooking }: { onOpenBooking?: () => void }) {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-1.5 sm:p-2 rounded-lg text-gray-300 hover:text-white hover:bg-gray-800 transition"
+            className="lg:hidden p-1.5 sm:p-2 rounded-lg text-gray-700 hover:text-gray-900 hover:bg-gray-100 transition"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
@@ -138,14 +138,14 @@ export function Navbar({ onOpenBooking }: { onOpenBooking?: () => void }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0a0f1d] border-b border-gray-800 px-4 pt-3 pb-6 space-y-3 animate-in fade-in duration-200">
+        <div className="lg:hidden bg-white border-b border-gray-200 px-4 pt-3 pb-6 space-y-3 animate-in fade-in duration-200 shadow-lg">
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-gray-200 hover:text-gold-400 font-medium text-base py-2 border-b border-gray-800/60 uppercase tracking-wider"
+                className="text-gray-800 hover:text-gold-600 font-medium text-base py-2 border-b border-gray-100 uppercase tracking-wider"
               >
                 {link.label}
               </Link>

@@ -482,6 +482,8 @@ export default function BookingVoucherPage() {
                   >
                     {booking.paymentStatus === "PAID"
                       ? "✓ PAID & CONFIRMED"
+                      : booking.paymentStatus === "PARTIAL"
+                      ? `✓ ADVANCE PAID (৳${Number(booking.paidAmount || 0).toLocaleString()})`
                       : "CONFIRMED • PAY AT HOTEL"}
                   </span>
                 </div>
@@ -617,9 +619,27 @@ export default function BookingVoucherPage() {
                   </div>
                 )}
                 <div className="border-t border-gray-800 pt-2 flex justify-between text-base font-bold text-gold-400 print:text-black print:border-black">
-                  <span>Total Amount {booking.paymentStatus === "PAID" ? "Paid" : "Due at Check-in"}</span>
+                  <span>
+                    {booking.paymentStatus === "PAID"
+                      ? "Total Amount Paid"
+                      : booking.paymentStatus === "PARTIAL"
+                      ? "Total Booking Amount"
+                      : "Total Amount Due at Check-in"}
+                  </span>
                   <span>৳{booking.totalAmount.toLocaleString()} BDT</span>
                 </div>
+                {booking.paymentStatus === "PARTIAL" && (
+                  <>
+                    <div className="flex justify-between text-emerald-400 font-semibold print:text-black">
+                      <span>Advance Paid</span>
+                      <span>৳{Number(booking.paidAmount || 0).toLocaleString()} BDT</span>
+                    </div>
+                    <div className="flex justify-between text-amber-300 font-semibold print:text-black">
+                      <span>Remaining Due at Check-in</span>
+                      <span>৳{Math.max(0, booking.totalAmount - Number(booking.paidAmount || 0)).toLocaleString()} BDT</span>
+                    </div>
+                  </>
+                )}
                 <div className="flex justify-between text-[11px] text-gray-400 print:text-gray-600">
                   <span>Payment Method</span>
                   <span className="font-semibold text-white print:text-black">{booking.paymentMethod}</span>

@@ -109,26 +109,26 @@ export default function RoomsPage() {
 
       <main className="flex-1">
         {/* Hero Header */}
-        <section className="relative py-16 sm:py-24 bg-[#090f1d] text-white overflow-hidden">
+        <section className="relative py-16 sm:py-24 bg-white text-gray-900 overflow-hidden border-b border-gray-200">
           <div className="absolute inset-0 z-0 flex items-center justify-center">
             <Image
               src="/logo.png"
               alt="Hotel Al Safa Logo"
               fill
-              className="object-contain opacity-15 p-6"
+              className="object-contain opacity-20 p-6"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090f1d] via-[#090f1d]/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/60 to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 text-center space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/20 border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-500/30 text-gold-700 text-xs font-semibold uppercase tracking-wider">
               <span>Dhaka Airport Transit & Pilgrim Suites</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-gray-900">
               Our Luxury Rooms & Suites
             </h1>
-            <p className="text-gray-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
               Discover soundproof transit suites designed for deep rest. Featuring split air-conditioning,
               high-speed fiber Wi-Fi, 24/7 hot water geysers, and authentic hospitality.
             </p>

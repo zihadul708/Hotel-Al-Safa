@@ -235,33 +235,33 @@ export default function TermsPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative py-16 sm:py-20 bg-[#070d18] text-white overflow-hidden">
+        <section className="relative py-16 sm:py-20 bg-white text-gray-900 overflow-hidden border-b border-gray-200">
           <div className="absolute inset-0 z-0 flex items-center justify-center">
             <Image
               src="/logo.png"
               alt="Hotel Al Safa Logo"
               fill
-              className="object-contain opacity-15 p-6"
+              className="object-contain opacity-20 p-6"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070d18] via-[#070d18]/80 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/60 to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider">
-              <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-500/30 text-gold-700 text-xs font-semibold uppercase tracking-wider">
+              <ShieldCheck className="w-3.5 h-3.5 text-gold-600" />
               <span>Official Guest Policies & Guidelines</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-white">
+            <h1 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-gray-900">
               Terms & Conditions
             </h1>
-            <p className="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
               Transparent, professional, and compliant with Bangladesh hotel hospitality standards and Dhaka Metropolitan Police regulations.
             </p>
-            <div className="pt-2 text-xs text-gray-400 flex items-center justify-center gap-2">
-              <Link href="/" className="hover:text-gold-400">Home</Link>
+            <div className="pt-2 text-xs text-gray-500 flex items-center justify-center gap-2">
+              <Link href="/" className="hover:text-gold-600">Home</Link>
               <span>/</span>
-              <span className="text-gold-400">Terms & Conditions</span>
+              <span className="text-gold-600 font-semibold">Terms & Conditions</span>
             </div>
           </div>
         </section>

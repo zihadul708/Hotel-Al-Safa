@@ -130,12 +130,12 @@ export function Footer() {
         {/* Col 1: About, Logo & Social Media */}
         <div className="space-y-4">
           <div className="flex items-center gap-3.5">
-            <div className="relative h-12 w-20 flex-shrink-0">
+            <div className="relative h-12 w-20 flex-shrink-0 bg-white rounded-xl p-1 shadow-md">
               <Image
                 src="/logo.png"
                 alt="Hotel Al Safa Logo"
                 fill
-                className="object-contain drop-shadow-[0_2px_10px_rgba(212,175,55,0.3)]"
+                className="object-contain p-0.5"
               />
             </div>
             <div>
