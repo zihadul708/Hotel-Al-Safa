@@ -71,8 +71,8 @@ function escapeHtml(value: string): string {
  * Gracefully no-ops if SMTP credentials are not configured.
  */
 export async function sendAdminBookingNotification(booking: BookingEmailDetails): Promise<void> {
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.trim();
 
   if (!smtpUser || !smtpPass) {
     console.warn(
@@ -87,7 +87,7 @@ export async function sendAdminBookingNotification(booking: BookingEmailDetails)
     return;
   }
 
-  const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
+  const smtpHost = (process.env.SMTP_HOST || "smtp.gmail.com").trim();
   const smtpPort = Number(process.env.SMTP_PORT) || 587;
   const smtpSecure = process.env.SMTP_SECURE === "true" || smtpPort === 465;
 
